@@ -1,0 +1,150 @@
+/* ── TOKENS ─────────────────────────────────────── */
+:root {
+  --bg-base:           #0b0f1a;
+  --bg-surface:        rgba(15, 22, 36, 0.85);
+  --border:            rgba(255, 255, 255, 0.08);
+  --border-hover:      rgba(99, 120, 255, 0.45);
+  --text-primary:      #f0f2f8;
+  --text-secondary:    #8b94b0;
+  --text-muted:        #505a75;
+  --accent:            #6366f1;
+  --accent-hover:      #4f52d9;
+  --accent-muted:      rgba(99, 102, 241, 0.12);
+  --danger:            #e05c5c;
+  --danger-muted:      rgba(224, 92, 92, 0.10);
+  --warning:           #e8a020;
+  --warning-muted:     rgba(232, 160, 32, 0.10);
+  --success:           #34c97e;
+  --success-muted:     rgba(52, 201, 126, 0.10);
+  --shadow:            0 8px 32px rgba(0,0,0,0.4),
+                       0 1px 0 rgba(255,255,255,0.04) inset;
+}
+
+/* ── GLOBAL ──────────────────────────────────────── */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  padding: 32px 24px;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 10% 0%,
+      rgba(99,102,241,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 35% at 90% 100%,
+      rgba(99,102,241,0.05) 0%, transparent 60%);
+  z-index: -1;
+}
+
+/* ── CARD ────────────────────────────────────────── */
+.card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  padding: 20px 22px;
+  margin: 10px 0;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+}
+
+/* ── TYPOGRAPHY ──────────────────────────────────── */
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+.desc {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 6px 0 10px;
+}
+.meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* ── STATUS BADGES ───────────────────────────────── */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.status::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.status.pending {
+  background: var(--warning-muted);
+  color: var(--warning);
+  border: 1px solid rgba(232, 160, 32, 0.25);
+}
+.status.completed {
+  background: var(--success-muted);
+  color: var(--success);
+  border: 1px solid rgba(52, 201, 126, 0.25);
+}
+
+/* ── BUTTONS ─────────────────────────────────────── */
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+
+/* primary — indigo solid */
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+
+/* ghost — neutral outline */
+.btn-ghost {
+  background: rgba(255,255,255,0.04);
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.07);
+  color: var(--text-primary);
+  border-color: rgba(255,255,255,0.15);
+}
+
+/* danger — soft red */
+.btn-danger {
+  background: var(--danger-muted);
+  color: var(--danger);
+  border-color: rgba(224, 92, 92, 0.2);
+}
+.btn-danger:hover {
+  background: rgba(224, 92, 92, 0.18);
+  border-color: rgba(224, 92, 92, 0.35);
+}
